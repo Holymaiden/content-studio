@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex" />
+    <title>Mengalihkan / Redirecting</title>
+  </head>
+  <body>
+    <p>
+      Mengalihkan ke aplikasi di komputer ini... / Redirecting to the app on
+      this computer...
+    </p>
+    <script>
+      // Fixed destination. Only the OAuth result parameters are passed on.
+      var allowed = [
+        "code",
+        "state",
+        "scopes",
+        "error",
+        "error_description",
+        "error_reason",
+      ];
+      var incoming = new URLSearchParams(location.search);
+      var out = new URLSearchParams();
+      allowed.forEach(function (key) {
+        var value = incoming.get(key);
+        if (value !== null) out.set(key, value);
+      });
+      location.replace(
+        "https://localhost:3200/api/oauth/tiktok/callback?" + out.toString(),
+      );
+    </script>
+    <noscript>JavaScript diperlukan / JavaScript is required.</noscript>
+  </body>
+</html>
